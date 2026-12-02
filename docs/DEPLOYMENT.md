@@ -85,6 +85,14 @@ Refresh the repository page: all files and commits should appear.
 5. Visit **https://ignatiusari.github.io**.
 6. Back in **Settings → Pages**, tick **Enforce HTTPS** if it is not already on.
 
+### Activate the contact form
+
+1. Open your live site on your phone and send a test request through the
+   **Request a quotation** form.
+2. Check your Gmail (and the Spam folder) for an email from **FormSubmit**
+   titled *Activate Form*. Click **Activate Form**.
+3. Send a second test request. It should arrive in your inbox within a minute.
+
 ## 7. Updating the site later
 
 Every push to `main` redeploys the site automatically:
@@ -106,8 +114,17 @@ Keep commits small, with a clear message that says what changed.
    `<meta name="google-site-verification" ...>` tag.
 4. Paste it inside `<head>` in `index.html`, commit and push.
 5. Click **Verify** in Search Console.
-6. Open **Sitemaps** and submit `sitemap.xml` (if present in the repo).
+6. Open **Sitemaps**, type `sitemap.xml` and click **Submit**. The status should
+   change to **Success** within a day.
 7. Open **URL inspection**, paste your homepage URL, and click **Request indexing**.
+
+Check it worked: after a few days, search Google for
+`site:ignatiusari.github.io`. Your pages should be listed.
+
+### Check your share preview
+Paste `https://ignatiusari.github.io` into a WhatsApp chat with yourself.
+A card with your photo and name should appear. If the old preview sticks,
+use <https://www.opengraph.xyz> to check the tags.
 
 ### Google Business Profile
 1. Go to <https://business.google.com> and click **Manage now**.
