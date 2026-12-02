@@ -92,16 +92,15 @@
 
   /* =============================================================
    * QUOTE FORM
-   * "Send request" emails the lead to EMAIL through FormSubmit
-   * (https://formsubmit.co), a free form service that needs no
-   * server or account. The first submission sends an activation
-   * email; click the link once and every later lead arrives.
+   * "Send request" emails the lead through Formspree
+   * (https://formspree.io), a free form service that needs no
+   * server. Leads go to the email set on the Formspree form
+   * (ignatiusarinaitwe1@gmail.com); change it in the Formspree dashboard.
    * After sending, the visitor can send a copy on WhatsApp.
    * "Send on WhatsApp instead" skips email and opens WhatsApp.
    * ============================================================= */
   var WHATSAPP_NUMBER = "256789881479";
-  var EMAIL = "ignatiusarinaitwe1@gmail.com";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
+  var FORM_ENDPOINT = "https://formspree.io/f/meagynge";
 
   var form = document.getElementById("quote-form");
   if (form) {
@@ -155,7 +154,7 @@
       var message = f.message.value.trim();
 
       // Bots fill the hidden field; quietly pretend it worked.
-      if (f._honey.value) { showSuccess(true); return; }
+      if (f._gotcha.value) { showSuccess(true); return; }
 
       var emailBad = email !== "" && !f.email.checkValidity();
       var noContact = via === "email" && !phone && !email;
@@ -193,14 +192,12 @@
         name: name,
         business: business || "-",
         phone: phone || "-",
-        email: email || "-",
         package: f.package.value,
         message: message,
-        _subject: "New quotation request from " + name,
-        _template: "table",
-        _captcha: "false"
+        _subject: "New quotation request from " + name
       };
-      if (email) data._replyto = email;
+      // Formspree checks "email" is a real address and uses it for Reply.
+      if (email) data.email = email;
 
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending…";
@@ -210,11 +207,16 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(data)
       })
-        .then(function (res) { return res.json(); })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            json.ok = res.ok && json.ok !== false;
+            return json;
+          });
+        })
         .then(function (json) {
-          if (String(json.success) !== "true") {
-            // The service answered but refused (e.g. form not activated yet).
-            var refused = new Error(json.message || "Send failed");
+          if (!json.ok) {
+            // The service answered but refused (e.g. monthly limit reached).
+            var refused = new Error(json.error || (json.errors && json.errors.map(function (x) { return x.message; }).join("; ")) || "Send failed");
             refused.fromService = true;
             throw refused;
           }

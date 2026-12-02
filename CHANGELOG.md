@@ -3,6 +3,12 @@
 All notable changes to this site are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- Quote form now sends leads through Formspree instead of FormSubmit, whose activation email never arrived.
+- Clearer error message when the form service refuses a request; the reason is logged to the console.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

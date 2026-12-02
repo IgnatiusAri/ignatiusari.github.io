@@ -85,13 +85,13 @@ Refresh the repository page: all files and commits should appear.
 5. Visit **https://ignatiusari.github.io**.
 6. Back in **Settings → Pages**, tick **Enforce HTTPS** if it is not already on.
 
-### Activate the contact form
+### Test the contact form
 
 1. Open your live site on your phone and send a test request through the
    **Request a quotation** form.
-2. Check your Gmail (and the Spam folder) for an email from **FormSubmit**
-   titled *Activate Form*. Click **Activate Form**.
-3. Send a second test request. It should arrive in your inbox within a minute.
+2. It should arrive in your Gmail within a minute (check Spam the first time and
+   mark it **Not spam**). It also appears under the form in the
+   [Formspree dashboard](https://formspree.io/forms).
 
 ## 7. Updating the site later
 

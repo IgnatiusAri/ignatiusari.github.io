@@ -28,41 +28,41 @@ Change a value once and it updates across the whole site.
 
 Search `index.html` for `256789881479` (WhatsApp/phone) and
 `ignatiusarinaitwe1@gmail.com` (email) and replace every match.
-Also update the two constants (`WHATSAPP_NUMBER`, `EMAIL`) at the top of the
-**QUOTE FORM** block in `assets/js/main.js`, and the email in the form's
-`action="https://formsubmit.co/..."` attribute in `index.html`.
+Also update `WHATSAPP_NUMBER` at the top of the **QUOTE FORM** block in
+`assets/js/main.js`. Quote emails go to the address set on the Formspree form;
+change that in the Formspree dashboard, not in the code.
 
 ## Contact form
 
 The **Request a quotation** form emails each lead to you through
-[FormSubmit](https://formsubmit.co), a free service that needs no server and no account.
+[Formspree](https://formspree.io), a free service that needs no server.
+The form ID is `meagynge` (signed in with Google as ignatiusarinaitwe1@gmail.com).
+The free plan allows 50 submissions a month.
 
 How it works:
 
 1. The visitor fills in their name, phone or email, package and message.
-2. **Send request** posts the details to `https://formsubmit.co/ajax/<EMAIL>`.
-   You receive a neat email with a table of the answers. Pressing **Reply**
+2. **Send request** posts the details to `https://formspree.io/f/meagynge`.
+   You receive an email with the answers. Pressing **Reply**
    answers the visitor directly when they gave an email.
 3. The visitor sees a thank-you message with a **Send a copy on WhatsApp** button,
    so you can also get the lead on your phone straight away.
 4. **Send on WhatsApp instead** skips email and opens WhatsApp with the message ready.
 
-**First-time activation:** the very first time the form is used on the live site,
-FormSubmit emails you an **Activate Form** link. Click it once. Until you do, leads
-are not delivered. Test it yourself right after publishing.
+Every lead is also saved in the Formspree dashboard, so nothing is lost if an
+email lands in Spam. Test the form yourself after any change.
 
 Built-in protection:
 
-- A hidden `_honey` field catches spam bots (people never see it).
+- A hidden `_gotcha` field catches spam bots (people never see it).
 - If the internet fails, the visitor sees an error and can retry or use WhatsApp.
-- Without JavaScript, the form still posts to FormSubmit and shows its thank-you page.
+- Without JavaScript, the form still posts to Formspree and shows its thank-you page.
 
-To hide your email address from the page source later, FormSubmit's activation
-email gives you a random alias. Replace the email in the `action` attribute and
-in `FORM_ENDPOINT` with that alias.
+To use a different Formspree form, replace `meagynge` in the form's `action`
+attribute in `index.html` and in `FORM_ENDPOINT` in `assets/js/main.js`.
 
-To change the email subject or layout, edit the `data` object in the
-**QUOTE FORM** block (`_subject`, `_template`).
+To change the email subject, edit `_subject` in the `data` object in the
+**QUOTE FORM** block.
 
 ## Packages and prices
 

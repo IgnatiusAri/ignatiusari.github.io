@@ -18,7 +18,7 @@ WhatsApp or by email.
 
 - **Responsive design** for phones, tablets and desktops
 - **Sections:** hero, about, skills, projects, process, packages and prices, contact
-- **Working quote form** that emails each lead through [FormSubmit](https://formsubmit.co) (free, no backend), with a one-tap WhatsApp copy and a spam trap
+- **Working quote form** that emails each lead through [Formspree](https://formspree.io) (free, no backend), with a one-tap WhatsApp copy and a spam trap
 - **Package buttons** that pre-select the right package in the form
 - **Scroll animations** and animated skill meters, respecting *reduced motion* settings
 - **Accessible:** semantic HTML, skip link, keyboard-friendly menu, alt text, visible focus
