@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Arinaitwe Ignatius | Portfolio
+   Table of contents
+   1. Theme variables
+   2. Reset and base
+   3. Layout helpers
+   4. Buttons
+   5. Navigation
+   ========================================================================== */
+
+/* 1. Theme variables ------------------------------------------------------ */
+:root {
+  --bg: #0b1020;
+  --bg-alt: #0f1629;
+  --surface: #141c33;
+  --surface-2: #1a2340;
+  --border: rgba(148, 163, 184, 0.14);
+  --text: #e8ecf5;
+  --muted: #9aa6c0;
+  --primary: #4f8cff;
+  --accent: #22d3a6;
+  --warning: #fbbf24;
+  --grad: linear-gradient(120deg, var(--primary), var(--accent));
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --nav-h: 72px;
+}
+
+/* 2. Reset and base ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+ul, ol { padding: 0; margin: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm);
+  background: var(--primary); color: #fff;
+}
+.skip:focus { top: 1rem; color: #fff; }
+
+/* 3. Layout helpers ------------------------------------------------------- */
+.container { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+
+.section { padding: clamp(4rem, 9vw, 7rem) 0; position: relative; }
+.section-alt { background: var(--bg-alt); }
+
+.section-head { max-width: 640px; margin-bottom: 3rem; }
+
+.kicker {
+  font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--accent); margin-bottom: 0.8rem;
+}
+
+.sub { color: var(--muted); font-size: 1.05rem; }
+
+.grad {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+/* 4. Buttons -------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.85rem 1.4rem; border-radius: 999px;
+  font: 600 0.95rem/1 var(--font); cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary { background: var(--grad); color: #06101f; box-shadow: 0 10px 30px -10px rgba(79, 140, 255, 0.7); }
+.btn-primary:hover { color: #06101f; box-shadow: 0 14px 34px -10px rgba(34, 211, 166, 0.7); }
+
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { color: var(--text); background: var(--surface); border-color: rgba(148, 163, 184, 0.35); }
+
+.btn-sm { padding: 0.6rem 1.1rem; font-size: 0.88rem; }
+.btn-block { width: 100%; }
+
+.ico { width: 18px; height: 18px; fill: currentColor; }
+
+/* 5. Navigation ----------------------------------------------------------- */
+.nav {
+  position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+  background: rgba(11, 16, 32, 0.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.nav.scrolled { border-bottom-color: var(--border); background: rgba(11, 16, 32, 0.9); }
+
+.nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.brand { display: flex; align-items: center; gap: 0.65rem; color: var(--text); font-weight: 700; }
+.brand:hover { color: var(--text); }
+.brand-mark {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+  background: var(--grad); color: #06101f; font-weight: 800; font-size: 0.9rem;
+}
+
+.nav-links { display: flex; align-items: center; gap: 1.8rem; }
+.nav-links a:not(.btn) { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.nav-links a:not(.btn):hover, .nav-links a.active { color: var(--text); }
+
+.nav-toggle {
+  display: none; width: 44px; height: 44px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface); cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.nav-toggle span { width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.25s ease; }
+.nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
