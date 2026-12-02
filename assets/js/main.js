@@ -212,12 +212,20 @@
       })
         .then(function (res) { return res.json(); })
         .then(function (json) {
-          if (String(json.success) !== "true") throw new Error(json.message || "Send failed");
+          if (String(json.success) !== "true") {
+            // The service answered but refused (e.g. form not activated yet).
+            var refused = new Error(json.message || "Send failed");
+            refused.fromService = true;
+            throw refused;
+          }
           waCopy.href = whatsappLink(text);
           showSuccess(true);
         })
-        .catch(function () {
-          showError("Sorry, your request couldn't be sent. Check your internet and try again, or use \"Send on WhatsApp instead\".");
+        .catch(function (err) {
+          if (window.console) console.error("Quote form:", err);
+          showError(err && err.fromService
+            ? "Sorry, your request couldn't be sent right now. Please use \"Send on WhatsApp instead\" and I'll reply there."
+            : "Sorry, your request couldn't be sent. Check your internet and try again, or use \"Send on WhatsApp instead\".");
         })
         .then(function () {
           sendBtn.disabled = false;
