@@ -90,18 +90,52 @@
     });
   });
 
-  /* ===============================================================
+  /* =============================================================
    * QUOTE FORM
-   * Builds a ready-to-send message and opens WhatsApp or the
-   * visitor's email app. No server needed.
+   * "Send request" emails the lead to EMAIL through FormSubmit
+   * (https://formsubmit.co), a free form service that needs no
+   * server or account. The first submission sends an activation
+   * email; click the link once and every later lead arrives.
+   * After sending, the visitor can send a copy on WhatsApp.
+   * "Send on WhatsApp instead" skips email and opens WhatsApp.
    * ============================================================= */
   var WHATSAPP_NUMBER = "256789881479";
   var EMAIL = "ignatiusarinaitwe1@gmail.com";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
 
   var form = document.getElementById("quote-form");
   if (form) {
     var errorBox = form.querySelector(".form-error");
-    var via = "whatsapp";
+    var successBox = form.querySelector(".form-success");
+    var sendBtn = form.querySelector('button[data-via="email"]');
+    var waCopy = document.getElementById("wa-copy");
+    var resetBtn = document.getElementById("form-reset");
+    var via = "email";
+
+    var whatsappLink = function (text) {
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    };
+
+    var showError = function (msg) {
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    };
+
+    var markField = function (field, bad) {
+      field.classList.toggle("invalid", bad);
+      field.setAttribute("aria-invalid", String(bad));
+    };
+
+    // Show or hide everything in the form except the success panel.
+    var showSuccess = function (show) {
+      Array.prototype.forEach.call(form.children, function (el) {
+        if (el === successBox || el.type === "hidden" || el.classList.contains("hp")) return;
+        el.style.display = show ? "none" : "";
+      });
+      errorBox.hidden = true;
+      successBox.hidden = !show;
+      if (show) successBox.focus();
+    };
 
     form.querySelectorAll("button[data-via]").forEach(function (btn) {
       btn.addEventListener("click", function () { via = btn.getAttribute("data-via"); });
@@ -109,38 +143,87 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.elements.name;
-      var message = form.elements.message;
-      var ok = true;
+      var f = form.elements;
+      var name = f.name.value.trim();
+      var phone = f.phone.value.trim();
+      var email = f.email.value.trim();
+      var message = f.message.value.trim();
 
-      [name, message].forEach(function (field) {
-        var empty = !field.value.trim();
-        field.classList.toggle("invalid", empty);
-        field.setAttribute("aria-invalid", String(empty));
-        if (empty) ok = false;
-      });
+      // Bots fill the hidden field; quietly pretend it worked.
+      if (f._honey.value) { showSuccess(true); return; }
 
-      errorBox.hidden = ok;
-      if (!ok) {
-        (name.value.trim() ? message : name).focus();
+      var emailBad = email !== "" && !f.email.checkValidity();
+      var noContact = via === "email" && !phone && !email;
+      markField(f.name, !name);
+      markField(f.message, !message);
+      markField(f.phone, noContact);
+      markField(f.email, noContact || emailBad);
+
+      if (!name || !message || noContact || emailBad) {
+        showError(emailBad
+          ? "That email address doesn't look right. Please check it."
+          : "Please add your name, a phone number or email, and a short message.");
+        var first = form.querySelector(".invalid");
+        if (first) first.focus();
+        return;
+      }
+      errorBox.hidden = true;
+
+      var business = f.business.value.trim();
+      var text =
+        "Hello Ignatius, I'd like a quotation.\n\n" +
+        "Name: " + name + "\n" +
+        (business ? "Business: " + business + "\n" : "") +
+        (phone ? "Phone: " + phone + "\n" : "") +
+        (email ? "Email: " + email + "\n" : "") +
+        "Package: " + f.package.value + "\n\n" +
+        message;
+
+      if (via === "whatsapp") {
+        window.open(whatsappLink(text), "_blank", "noopener");
         return;
       }
 
-      var business = form.elements.business.value.trim();
-      var text =
-        "Hello Ignatius, I'd like a quotation.\n\n" +
-        "Name: " + name.value.trim() + "\n" +
-        (business ? "Business: " + business + "\n" : "") +
-        "Package: " + form.elements.package.value + "\n\n" +
-        message.value.trim();
+      var data = {
+        name: name,
+        business: business || "-",
+        phone: phone || "-",
+        email: email || "-",
+        package: f.package.value,
+        message: message,
+        _subject: "New quotation request from " + name,
+        _template: "table",
+        _captcha: "false"
+      };
+      if (email) data._replyto = email;
 
-      if (via === "email") {
-        window.location.href = "mailto:" + EMAIL +
-          "?subject=" + encodeURIComponent("Website quotation request") +
-          "&body=" + encodeURIComponent(text);
-      } else {
-        window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      }
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending…";
+
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (String(json.success) !== "true") throw new Error(json.message || "Send failed");
+          waCopy.href = whatsappLink(text);
+          showSuccess(true);
+        })
+        .catch(function () {
+          showError("Sorry, your request couldn't be sent. Check your internet and try again, or use \"Send on WhatsApp instead\".");
+        })
+        .then(function () {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Send request";
+        });
+    });
+
+    resetBtn.addEventListener("click", function () {
+      form.reset();
+      showSuccess(false);
+      form.elements.name.focus();
     });
   }
   /* =========================== END QUOTE FORM ================== */
