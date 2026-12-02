@@ -10,9 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Universal High School Kisaasi project showcase with screenshots.
 - Case study page for the Universal High School Kisaasi website (`projects/universal-high-kisaasi.html`).
 - Three service packages with prices in UGX.
-- Quote form that sends requests through WhatsApp or email.
+- Quote form that emails leads through FormSubmit, with phone and email fields, a spam trap, a thank-you message and a one-tap WhatsApp copy.
 - Mobile navigation menu, scroll reveal animations and animated skill meters.
 - Responsive layout for phones, tablets and desktops.
 - SEO meta tags and schema.org structured data.
+- Favicon, Open Graph share image, `sitemap.xml` and `robots.txt`.
 - Custom 404 page.
 - Deployment and customizing guides in `docs/`.
