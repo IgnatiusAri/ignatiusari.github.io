@@ -59,6 +59,21 @@ When you finish learning Django, remove `learning`, change the tag, and raise `-
 3. For a big showcase, copy the `<article class="feature">` block.
 4. Always fill in the `alt` text for images. It helps blind visitors and Google.
 
+### Writing a case study page
+
+Every big project can have its own page in `projects/`.
+
+1. Copy `projects/universal-high-kisaasi.html` and rename it, for example
+   `projects/my-new-project.html`.
+2. Update the `<title>`, `description`, `canonical` link and `og:image` in the `<head>`.
+3. Edit each section: intro and quick facts, the problem, what I built,
+   screenshots, responsive view, tech and process, and the call to action.
+4. Image paths start with `../assets/img/projects/` because the page sits one folder down.
+5. Add a "Read the case study" button to the project in `index.html`.
+6. Add the new page to `sitemap.xml` so Google can find it.
+
+The styles live in `projects/case-study.css` and use the same colours as the main site.
+
 ## Images
 
 - Keep photos under 200 KB. Compress them at <https://squoosh.app>.
