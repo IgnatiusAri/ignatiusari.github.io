@@ -1,0 +1,72 @@
+# Customizing the site
+
+Everything lives in three files, so most edits are a quick find-and-replace.
+
+| What | Where |
+|---|---|
+| Text, sections, projects, prices | `index.html` |
+| Colours, fonts, spacing | `assets/css/styles.css` |
+| Menu, animations, quote form | `assets/js/main.js` |
+| Photo and screenshots | `assets/img/` |
+
+## Colours and fonts
+
+All theme colours are CSS variables at the top of `assets/css/styles.css`:
+
+```css
+:root {
+  --bg: #0b1020;       /* page background */
+  --primary: #4f8cff;  /* blue accent */
+  --accent: #22d3a6;   /* green accent */
+}
+```
+
+Change a value once and it updates across the whole site.
+
+## Contact details
+
+Search `index.html` for `256789881479` (WhatsApp/phone) and
+`ignatiusarinaitwe1@gmail.com` (email) and replace every match.
+Also update the two constants at the top of the **QUOTE FORM** block in
+`assets/js/main.js`.
+
+## Packages and prices
+
+Each package is an `<article class="plan">` in the `#packages` section.
+
+- Edit the name in `<h3>`, the price in `<p class="price">`, and the features in `<li>`.
+- `<li class="bonus">` shows a gold star for free extras.
+- Add `plan-featured` and a `<p class="ribbon">` to highlight a package.
+- Keep each **Request this quote** button's `data-package` text **identical** to
+  the matching `<option>` in the quote form, so the form pre-selects it.
+
+## Skills
+
+Each skill is an `<article class="skill">`. The bar length is set inline:
+
+```html
+<div class="meter"><span style="--w:75%"></span></div>
+```
+
+Add the `learning` class and a `<span class="tag">Learning now</span>` for skills in progress.
+When you finish learning Django, remove `learning`, change the tag, and raise `--w`.
+
+## Adding a new project
+
+1. Save screenshots to `assets/img/projects/` (JPG, about 1440×900, under 200 KB).
+2. For a small card, copy an `<a class="mini">` block in the `#work` section
+   and change the language, title, description and link.
+3. For a big showcase, copy the `<article class="feature">` block.
+4. Always fill in the `alt` text for images. It helps blind visitors and Google.
+
+## Images
+
+- Keep photos under 200 KB. Compress them at <https://squoosh.app>.
+- Always set `width` and `height` on `<img>` to avoid layout jumps.
+- Use `loading="lazy"` for images below the first screen.
+
+## SEO checklist after edits
+
+- `<title>` and `<meta name="description">` describe what you offer and where.
+- The `application/ld+json` block in `<head>` matches your real phone, email and prices.
+- After big changes, use **URL inspection → Request indexing** in Google Search Console.
