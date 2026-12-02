@@ -7,7 +7,8 @@ Everything lives in three files, so most edits are a quick find-and-replace.
 | Text, sections, projects, prices | `index.html` |
 | Colours, fonts, spacing | `assets/css/styles.css` |
 | Menu, animations, quote form | `assets/js/main.js` |
-| Photo and screenshots | `assets/img/` |
+| Photo, screenshots, favicon, share image | `assets/img/` |
+| Search engine files | `sitemap.xml`, `robots.txt` |
 
 ## Colours and fonts
 
@@ -27,8 +28,41 @@ Change a value once and it updates across the whole site.
 
 Search `index.html` for `256789881479` (WhatsApp/phone) and
 `ignatiusarinaitwe1@gmail.com` (email) and replace every match.
-Also update the two constants at the top of the **QUOTE FORM** block in
-`assets/js/main.js`.
+Also update the two constants (`WHATSAPP_NUMBER`, `EMAIL`) at the top of the
+**QUOTE FORM** block in `assets/js/main.js`, and the email in the form's
+`action="https://formsubmit.co/..."` attribute in `index.html`.
+
+## Contact form
+
+The **Request a quotation** form emails each lead to you through
+[FormSubmit](https://formsubmit.co), a free service that needs no server and no account.
+
+How it works:
+
+1. The visitor fills in their name, phone or email, package and message.
+2. **Send request** posts the details to `https://formsubmit.co/ajax/<EMAIL>`.
+   You receive a neat email with a table of the answers. Pressing **Reply**
+   answers the visitor directly when they gave an email.
+3. The visitor sees a thank-you message with a **Send a copy on WhatsApp** button,
+   so you can also get the lead on your phone straight away.
+4. **Send on WhatsApp instead** skips email and opens WhatsApp with the message ready.
+
+**First-time activation:** the very first time the form is used on the live site,
+FormSubmit emails you an **Activate Form** link. Click it once. Until you do, leads
+are not delivered. Test it yourself right after publishing.
+
+Built-in protection:
+
+- A hidden `_honey` field catches spam bots (people never see it).
+- If the internet fails, the visitor sees an error and can retry or use WhatsApp.
+- Without JavaScript, the form still posts to FormSubmit and shows its thank-you page.
+
+To hide your email address from the page source later, FormSubmit's activation
+email gives you a random alias. Replace the email in the `action` attribute and
+in `FORM_ENDPOINT` with that alias.
+
+To change the email subject or layout, edit the `data` object in the
+**QUOTE FORM** block (`_subject`, `_template`).
 
 ## Packages and prices
 
