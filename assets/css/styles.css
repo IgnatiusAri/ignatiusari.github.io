@@ -428,3 +428,56 @@ a.mini:hover { color: var(--text); transform: translateY(-4px); border-color: rg
 }
 .wa-float:hover { transform: scale(1.08); }
 .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+/* ==========================================================================
+   14. Responsive layout
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .skills-grid, .mini-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps, .perks { grid-template-columns: repeat(2, 1fr); }
+  .pricing { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .plan-featured { transform: none; }
+  .plan-desc { min-height: 0; }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0.3rem; padding: 1rem 1.25rem 1.5rem;
+    background: rgba(11, 16, 32, 0.97); border-bottom: 1px solid var(--border);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+  .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+  .nav-links a:not(.btn) { padding: 0.75rem 0.4rem; font-size: 1.05rem; border-bottom: 1px solid var(--border); }
+  .nav-links .btn { margin-top: 0.8rem; }
+
+  .hero-grid, .about-grid, .feature, .contact-grid { grid-template-columns: 1fr; }
+  .hero-visual { margin-bottom: 2.5rem; width: min(340px, 85%); }
+  .code-card { left: -1.5rem; }
+  .values { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .brand-name { font-size: 0.95rem; }
+  .skills-grid, .mini-grid, .steps, .perks, .gallery, .form .row { grid-template-columns: 1fr; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .hero-stats { gap: 1.4rem; }
+  .code-card { position: relative; left: 0; bottom: 0; width: 100%; margin-top: -1.5rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .wa-float { width: 52px; height: 52px; }
+}
+
+/* ==========================================================================
+   15. Scroll reveal animations
+   ========================================================================== */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .meter span { width: var(--w); }
+}
