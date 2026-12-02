@@ -48,6 +48,9 @@ ignatiusari.github.io/
 │   └── img/
 │       ├── photo.jpg
 │       └── projects/       # Project screenshots
+├── projects/
+│   ├── case-study.css      # Shared styles for case study pages
+│   └── universal-high-kisaasi.html  # School website case study
 ├── docs/
 │   ├── DEPLOYMENT.md       # Publish on GitHub Pages + Google setup
 │   └── CUSTOMIZING.md      # Edit prices, projects, colours, contacts
@@ -82,6 +85,8 @@ update contact details or tweak the colours.
 **[Universal High School Kisaasi website](https://ignatiusari.github.io/universal-high-kisaasi-website/)**
 ([code](https://github.com/IgnatiusAri/universal-high-kisaasi-website)): a
 6-page responsive school website built as my capstone project at Custospark Company Ltd.
+Read the full [case study](https://ignatiusari.github.io/projects/universal-high-kisaasi.html):
+the problem, what I built, the tech, screenshots and the mobile view.
 
 ## Contact
 
