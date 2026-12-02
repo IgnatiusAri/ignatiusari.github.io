@@ -116,6 +116,11 @@ The styles live in `projects/case-study.css` and use the same colours as the mai
 
 ## SEO checklist after edits
 
+- Added or renamed a page? Update `sitemap.xml` (`<loc>` and `<lastmod>`), then
+  resubmit it in Google Search Console.
+- Changed your name, offer or photo? Update the share image
+  `assets/img/og-image.jpg` (1200×630 pixels, under 300 KB). It shows when your
+  link is shared on WhatsApp, Facebook or LinkedIn.
 - `<title>` and `<meta name="description">` describe what you offer and where.
 - The `application/ld+json` block in `<head>` matches your real phone, email and prices.
 - After big changes, use **URL inspection → Request indexing** in Google Search Console.
