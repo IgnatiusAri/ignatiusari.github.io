@@ -141,6 +141,11 @@
       btn.addEventListener("click", function () { via = btn.getAttribute("data-via"); });
     });
 
+    // Clear a field's red border as soon as the visitor starts fixing it.
+    form.addEventListener("input", function (e) {
+      if (e.target.classList.contains("invalid")) markField(e.target, false);
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form.elements;
