@@ -10,14 +10,17 @@ Personal portfolio website of **Arinaitwe Ignatius**, freelance software develop
 
 ## About
 
-A fast, mobile-friendly one-page site where clients can learn what I do, see
-proof of my work, compare service packages and request a quotation on
-WhatsApp or by email.
+A fast, mobile-friendly multi-page site where clients can see what a website
+will do for their business, read my story from science teacher to software
+engineer, see proof of my work, compare service packages and request a
+quotation on WhatsApp or by email.
 
 ## Features
 
 - **Responsive design** for phones, tablets and desktops
-- **Sections:** hero, about, skills, projects, process, packages and prices, contact
+- **Pages:** home (hero, results, about, skills, projects, process, packages, FAQ, quote form), My story (`about.html`), case study, 404
+- **Light and dark mode** that follows the device setting, with a toggle that remembers the visitor's choice
+- **Built to convert:** value strip on every page, "Reach out" in the menu, a sticky reach-out bar with WhatsApp, a call to action after each section, and an FAQ that answers common objections
 - **Working quote form** that emails each lead through [Formspree](https://formspree.io) (free, no backend), with a one-tap WhatsApp copy and a spam trap
 - **Package buttons** that pre-select the right package in the form
 - **Scroll animations** and animated skill meters, respecting *reduced motion* settings
@@ -40,18 +43,18 @@ WhatsApp or by email.
 
 ```
 ignatiusari.github.io/
-├── index.html              # Main page
+├── index.html              # Home page with packages, FAQ and quote form
+├── about.html              # My story: science teacher to software engineer
 ├── 404.html                # Custom "page not found"
 ├── assets/
 │   ├── css/styles.css      # All styles (theme variables at the top)
-│   ├── js/main.js          # Menu, animations, quote form
+│   ├── js/main.js          # Menu, theme toggle, sticky bar, animations, quote form
 │   └── img/
 │       ├── photo.jpg
 │       ├── favicon.svg     # Browser tab icon
 │       ├── og-image.jpg    # Preview image for shared links
 │       └── projects/       # Project screenshots
 ├── projects/
-│   ├── case-study.css      # Shared styles for case study pages
 │   └── universal-high-kisaasi.html  # School website case study
 ├── docs/
 │   ├── DEPLOYMENT.md       # Publish on GitHub Pages + Google setup

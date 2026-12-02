@@ -1,6 +1,6 @@
 /*
  * Arinaitwe Ignatius | Portfolio
- * Small, dependency-free scripts for the one-page site.
+ * Small, dependency-free scripts shared by every page.
  */
 (function () {
   "use strict";
@@ -60,6 +60,61 @@
       var section = document.querySelector(a.getAttribute("href"));
       if (section) spy.observe(section);
     });
+  }
+
+  /* ---------------------------------------------------------------
+   * Theme toggle (light / dark)
+   * The page follows the system theme by default. The inline script in
+   * <head> applies a saved choice before first paint. Toggling picks the
+   * opposite of what is shown now; choosing the system theme again
+   * clears the saved value so the page follows the system once more.
+   * ------------------------------------------------------------- */
+  var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var STORE_KEY = "color-scheme";
+
+  function systemScheme() { return systemDark && systemDark.matches ? "dark" : "light"; }
+  function shownScheme() {
+    var c = schemeMeta ? schemeMeta.content : "";
+    return c === "light" || c === "dark" ? c : systemScheme();
+  }
+
+  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!schemeMeta) return;
+      var target = shownScheme() === "dark" ? "light" : "dark";
+      try {
+        if (target === systemScheme()) localStorage.removeItem(STORE_KEY);
+        else localStorage.setItem(STORE_KEY, target);
+      } catch (e) { /* storage blocked: still switch for this page view */ }
+      schemeMeta.content = target === systemScheme() ? "light dark" : target;
+    });
+  });
+
+  // Keep other open tabs in sync.
+  window.addEventListener("storage", function (e) {
+    if (e.key === STORE_KEY && schemeMeta) schemeMeta.content = e.newValue || "light dark";
+  });
+
+  /* ---------------------------------------------------------------
+   * Sticky reach-out bar: appears after the hero, hides while the
+   * contact form is on screen (it would only repeat it).
+   * ------------------------------------------------------------- */
+  var ctaBar = document.querySelector(".cta-bar");
+  if (ctaBar) {
+    var contactInView = false;
+    var updateBar = function () {
+      ctaBar.classList.toggle("show", window.scrollY > 420 && !contactInView);
+    };
+    var contactSection = document.getElementById("contact");
+    if (contactSection && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        contactInView = entries[0].isIntersecting;
+        updateBar();
+      }, { threshold: 0.15 }).observe(contactSection);
+    }
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
   }
 
   /* ---------------------------------------------------------------

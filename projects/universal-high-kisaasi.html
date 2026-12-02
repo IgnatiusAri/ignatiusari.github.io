@@ -3,20 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("color-scheme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t}catch(e){}</script>
+  <meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0b22" media="(prefers-color-scheme: dark)">
   <title>Case study: Universal High School Kisaasi website | Arinaitwe Ignatius</title>
   <meta name="description" content="How Arinaitwe Ignatius built a fast, mobile-friendly website for Universal High School Kisaasi in Kampala: the problem, what was built, the tech, and screenshots.">
   <link rel="canonical" href="https://ignatiusari.github.io/projects/universal-high-kisaasi.html">
-  <meta name="theme-color" content="#0b1020">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Case study: Universal High School Kisaasi website">
   <meta property="og:description" content="A 24/7 admissions desk for a Kampala secondary school, built with HTML and CSS.">
   <meta property="og:image" content="https://ignatiusari.github.io/assets/img/projects/school-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/photo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="case-study.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -33,18 +37,44 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
+  <div class="topbar">
+    <div class="container">
+      <span>🎁 Free consultation<span class="hide-sm"> + a clear written quote, usually the same day</span>.</span>
+      <span class="hide-sm">Pay in stages with MTN MoMo or Airtel Money.</span>
+      <a href="../index.html#contact">Reach out →</a>
+    </div>
+  </div>
+  <header class="nav" id="top">
     <div class="container nav-inner">
-      <a class="back" href="../index.html#work">← Back to all work</a>
-      <a class="btn btn-sm btn-primary" href="../index.html#contact">Get a quote</a>
+      <a href="../index.html" class="brand" aria-label="Arinaitwe Ignatius, home">
+        <span class="brand-mark">AI</span>
+        <span class="brand-name">Arinaitwe Ignatius</span>
+      </a>
+      <div class="nav-right">
+        <nav id="nav-links" class="nav-links" aria-label="Main">
+          <a href="../about.html">My story</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#packages">Packages</a>
+          <a href="../index.html#faq">FAQ</a>
+          <a href="../index.html#contact" class="btn btn-sm btn-primary nav-cta">Reach out</a>
+        </nav>
+        <button class="icon-btn theme-toggle" type="button">
+          <span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span class="sr-only">Switch to dark theme</span></span>
+          <span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr-only">Switch to light theme</span></span>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <!-- INTRO -->
-    <section class="hero">
+    <section class="page-hero">
       <div class="container">
-        <p class="kicker">Case study · School website</p>
+        <a class="back-link" href="../index.html#work">← Back to all work</a>
+        <p class="kicker" style="display:flex;margin-top:1.2rem">Case study · School website</p>
         <h1>Universal High School Kisaasi website</h1>
         <p class="lead">A fast, mobile-friendly website that works as a 24/7 admissions desk for a day and boarding secondary school in Kisaasi, Kampala. Parents find programmes, fees and how to apply, then reach the school in one tap.</p>
         <div class="hero-cta">
@@ -83,9 +113,9 @@
     <!-- WHAT I BUILT -->
     <section class="section">
       <div class="container">
-        <p class="kicker">What I built</p>
+        <div class="section-head"><p class="kicker">What I built</p>
         <h2>A six-page website built around what parents need</h2>
-        <p class="lead">Every page is planned around one goal: help a parent decide, then make it easy to get in touch.</p>
+        <p class="sub">Every page is planned around one goal: help a parent decide, then make it easy to get in touch.</p></div>
 
         <div class="cards">
           <article class="card">
@@ -121,7 +151,7 @@
       <div class="container">
         <p class="kicker">Screenshots</p>
         <h2>A closer look</h2>
-        <div class="gallery">
+        <div class="cs-gallery">
           <figure>
             <div class="shot">
               <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -171,7 +201,7 @@
           <p>I built the site by hand with <strong>semantic HTML5</strong> and <strong>CSS3</strong> (Flexbox and Grid, with media queries for phones and tablets). No heavy frameworks, so the pages stay light and easy for anyone to update.</p>
           <p>The code lives on <strong>GitHub</strong>, and the site is hosted free on <strong>GitHub Pages</strong> with HTTPS. Tel, WhatsApp and mailto links handle contact without a server.</p>
           <p>This was my capstone project for the HTML &amp; CSS course at <strong>Custospark Company Ltd</strong>, under coach Opiyo Oscar.</p>
-          <ul class="stack">
+          <ul class="stack" style="margin-top:1rem">
             <li>HTML5</li><li>CSS3</li><li>Flexbox &amp; Grid</li><li>Responsive design</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
           </ul>
         </div>
@@ -181,24 +211,63 @@
     <!-- CTA -->
     <section class="section">
       <div class="container">
-        <div class="cta">
+        <div class="cta-band">
           <p class="kicker">Your turn</p>
           <h2>Want a website like this for your school or business?</h2>
-          <p>I'll build you a fast, mobile-friendly site that answers your customers' questions and brings in calls and WhatsApp messages.</p>
+          <p>I taught at this school, so I built its site around the questions parents really ask. I'll do the same for your customers: a fast, mobile-friendly site that brings in calls and WhatsApp messages.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="../index.html#packages">See packages &amp; prices</a>
-            <a class="btn" href="https://wa.me/256789881479?text=Hello%20Ignatius%2C%20I%20saw%20the%20Universal%20High%20School%20case%20study%20and%20I%27d%20like%20a%20website%20too." target="_blank" rel="noopener">WhatsApp me</a>
+            <a class="btn btn-light btn-lg" href="../index.html#contact">Reach out for a free quote</a>
+            <a class="btn btn-outline btn-lg" href="https://wa.me/256789881479?text=Hello%20Ignatius%2C%20I%20saw%20the%20Universal%20High%20School%20case%20study%20and%20I%27d%20like%20a%20website%20too." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> WhatsApp me</a>
           </div>
+          <p class="fine">Packages from UGX 999,000 · <a href="../index.html#packages" style="color:#fff;text-decoration:underline">See all packages &amp; prices</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <p>© 2026 Arinaitwe Ignatius · Software Developer · Kampala, Uganda</p>
-      <a href="../index.html#work">← Back to all work</a>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand"><span class="brand-mark">AI</span><span>Arinaitwe Ignatius</span></a>
+          <p>Science teacher turned software engineer. I build fast, mobile-friendly websites and web apps that bring Ugandan businesses more customers.</p>
+          <a class="btn btn-primary btn-sm" href="../index.html#contact">Reach out, it's free</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">My story</a></li>
+            <li><a href="../index.html#work">Work</a></li>
+            <li><a href="../projects/universal-high-kisaasi.html">School website case study</a></li>
+            <li><a href="../index.html#packages">Packages &amp; prices</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Reach out</h3>
+          <ul>
+            <li><a href="https://wa.me/256789881479" target="_blank" rel="noopener">WhatsApp: 0789 881 479</a></li>
+            <li><a href="tel:+256789881479">Call: +256 789 881 479</a></li>
+            <li><a href="mailto:ignatiusarinaitwe1@gmail.com">ignatiusarinaitwe1@gmail.com</a></li>
+            <li><a href="https://github.com/IgnatiusAri" target="_blank" rel="noopener">GitHub: IgnatiusAri</a></li>
+            <li>📍 Kampala, Uganda</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Arinaitwe Ignatius · Software Developer · Kampala, Uganda</p>
+        <p>“Turning everyday problems into working software”</p>
+      </div>
     </div>
   </footer>
+
+  <aside class="cta-bar" aria-label="Get a free quote">
+    <p class="cta-bar-text"><strong>Get more customers with a website that works.</strong><span>Free consultation · From UGX 999,000 · Live in as little as 10 working days</span></p>
+    <a class="btn btn-primary btn-sm" href="../index.html#contact">Reach out</a>
+    <a class="wa-round" href="https://wa.me/256789881479?text=Hello%20Ignatius%2C%20I%20saw%20the%20Universal%20High%20School%20case%20study%20and%20I%27d%20like%20a%20website%20too." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+  </aside>
+
+  <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

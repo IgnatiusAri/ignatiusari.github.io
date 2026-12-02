@@ -1,28 +1,53 @@
 # Customizing the site
 
-Everything lives in three files, so most edits are a quick find-and-replace.
+Most edits are a quick find-and-replace.
 
 | What | Where |
 |---|---|
-| Text, sections, projects, prices | `index.html` |
+| Home: hero, results, projects, packages, FAQ, form | `index.html` |
+| My story (teaching + software journey) | `about.html` |
+| Case study | `projects/universal-high-kisaasi.html` |
 | Colours, fonts, spacing | `assets/css/styles.css` |
-| Menu, animations, quote form | `assets/js/main.js` |
+| Menu, theme toggle, sticky bar, animations, quote form | `assets/js/main.js` |
 | Photo, screenshots, favicon, share image | `assets/img/` |
 | Search engine files | `sitemap.xml`, `robots.txt` |
 
 ## Colours and fonts
 
-All theme colours are CSS variables at the top of `assets/css/styles.css`:
+All theme colours are CSS variables at the top of `assets/css/styles.css`.
+Each one is written as `light-dark(light value, dark value)`:
 
 ```css
 :root {
-  --bg: #0b1020;       /* page background */
-  --primary: #4f8cff;  /* blue accent */
-  --accent: #22d3a6;   /* green accent */
+  --bg:      light-dark(#fbfaff, #0e0b22);  /* page background */
+  --primary: light-dark(#5b3df5, #a294ff);  /* violet accent */
+  --g1/--g2/--g3                            /* violet → magenta → coral gradient */
+  --btn-grad                                /* gradient behind white button text */
 }
 ```
 
-Change a value once and it updates across the whole site.
+Change a value once and it updates across the whole site, in both themes.
+
+### Light and dark mode
+
+The site follows the visitor's phone or computer setting. The sun/moon button
+in the menu switches theme, and the choice is remembered in that browser.
+Picking the system's own theme again clears the saved choice. Every page has
+a small script right after `<meta name="color-scheme">` in `<head>` that applies
+the saved theme before the page paints. Keep it when adding pages.
+
+## Shared header, footer and conversion elements
+
+Every page repeats the same blocks. When you change one, change it on every
+page (`index.html`, `about.html`, `projects/*.html`, `404.html`):
+
+- **Value strip** (`<div class="topbar">`): the offer shown above the menu.
+- **Menu** (`<header class="nav">`): My story, Work, Packages, FAQ and the
+  **Reach out** button, which leads to the quote form (`index.html#contact`).
+- **Footer** (`<footer class="footer">`) with links and contact details.
+- **Sticky bar** (`<aside class="cta-bar">`): slides up after the first screen
+  with the offer, a **Reach out** button and WhatsApp. It hides while the quote
+  form is on screen.
 
 ## Contact details
 
@@ -106,7 +131,8 @@ Every big project can have its own page in `projects/`.
 5. Add a "Read the case study" button to the project in `index.html`.
 6. Add the new page to `sitemap.xml` so Google can find it.
 
-The styles live in `projects/case-study.css` and use the same colours as the main site.
+Case study pages use the shared `assets/css/styles.css` (section 17), so they
+follow the same colours and light/dark theme as the rest of the site.
 
 ## Images
 
