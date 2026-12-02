@@ -196,3 +196,56 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .code-card .k { color: #c792ea; }
 .code-card .f { color: #82aaff; }
 .code-card .s { color: #c3e88d; }
+
+/* ==========================================================================
+   7. About
+   ========================================================================== */
+.about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); }
+.about-body > p { color: var(--muted); font-size: 1.05rem; }
+
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.values > div {
+  padding: 1.3rem; border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--border);
+}
+.values h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.values p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* ==========================================================================
+   8. Skills
+   ========================================================================== */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+
+.skill {
+  padding: 1.6rem; border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--border); transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.skill:hover { transform: translateY(-4px); border-color: rgba(79, 140, 255, 0.4); }
+.skill p { color: var(--muted); font-size: 0.92rem; }
+
+.skill-ico {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 1rem;
+  border-radius: 12px; font: 700 0.95rem var(--mono); color: var(--accent);
+  background: rgba(34, 211, 166, 0.1); border: 1px solid rgba(34, 211, 166, 0.25);
+}
+
+.tag {
+  display: inline-block; margin-left: 0.4rem; padding: 0.15rem 0.55rem; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 600; vertical-align: middle;
+  color: var(--warning); background: rgba(251, 191, 36, 0.12);
+}
+.learning .skill-ico { color: var(--warning); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.25); }
+
+.meter { height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.15); overflow: hidden; }
+.meter span {
+  display: block; height: 100%; width: 0; border-radius: inherit; background: var(--grad);
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.learning .meter span { background: linear-gradient(120deg, var(--warning), #f97316); }
+.skill.visible .meter span { width: var(--w); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+.chips li {
+  padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.85rem; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+}
