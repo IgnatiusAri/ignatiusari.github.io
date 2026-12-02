@@ -144,7 +144,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 /* ==========================================================================
    6. Hero
    ========================================================================== */
-.hero { position: relative; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(4rem, 9vw, 7rem); overflow: hidden; }
+.hero { position: relative; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(4rem, 9vw, 7rem); overflow-x: clip; }
 
 .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; pointer-events: none; }
 .glow-1 { width: 480px; height: 480px; background: var(--primary); top: -160px; right: -120px; }
@@ -445,7 +445,8 @@ a.mini:hover { color: var(--text); transform: translateY(-4px); border-color: rg
   .nav-links {
     position: absolute; top: var(--nav-h); left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0.3rem; padding: 1rem 1.25rem 1.5rem;
-    background: rgba(11, 16, 32, 0.97); border-bottom: 1px solid var(--border);
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
     opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
   }
