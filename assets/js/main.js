@@ -62,6 +62,24 @@
     });
   }
 
+  /* ---------------------------------------------------------------
+   * Scroll reveal: fade sections in and fill the skill meters
+   * ------------------------------------------------------------- */
+  var revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealItems.forEach(function (el) { revealer.observe(el); });
+  } else {
+    revealItems.forEach(function (el) { el.classList.add("visible"); });
+  }
+
   /* Footer year */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
