@@ -80,6 +80,71 @@
     revealItems.forEach(function (el) { el.classList.add("visible"); });
   }
 
+  /* ---------------------------------------------------------------
+   * Package buttons: pre-select the package in the quote form
+   * ------------------------------------------------------------- */
+  var packageSelect = document.getElementById("package");
+  document.querySelectorAll("[data-package]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (packageSelect) packageSelect.value = btn.getAttribute("data-package");
+    });
+  });
+
+  /* ===============================================================
+   * QUOTE FORM
+   * Builds a ready-to-send message and opens WhatsApp or the
+   * visitor's email app. No server needed.
+   * ============================================================= */
+  var WHATSAPP_NUMBER = "256789881479";
+  var EMAIL = "ignatiusarinaitwe1@gmail.com";
+
+  var form = document.getElementById("quote-form");
+  if (form) {
+    var errorBox = form.querySelector(".form-error");
+    var via = "whatsapp";
+
+    form.querySelectorAll("button[data-via]").forEach(function (btn) {
+      btn.addEventListener("click", function () { via = btn.getAttribute("data-via"); });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = form.elements.name;
+      var message = form.elements.message;
+      var ok = true;
+
+      [name, message].forEach(function (field) {
+        var empty = !field.value.trim();
+        field.classList.toggle("invalid", empty);
+        field.setAttribute("aria-invalid", String(empty));
+        if (empty) ok = false;
+      });
+
+      errorBox.hidden = ok;
+      if (!ok) {
+        (name.value.trim() ? message : name).focus();
+        return;
+      }
+
+      var business = form.elements.business.value.trim();
+      var text =
+        "Hello Ignatius, I'd like a quotation.\n\n" +
+        "Name: " + name.value.trim() + "\n" +
+        (business ? "Business: " + business + "\n" : "") +
+        "Package: " + form.elements.package.value + "\n\n" +
+        message.value.trim();
+
+      if (via === "email") {
+        window.location.href = "mailto:" + EMAIL +
+          "?subject=" + encodeURIComponent("Website quotation request") +
+          "&body=" + encodeURIComponent(text);
+      } else {
+        window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      }
+    });
+  }
+  /* =========================== END QUOTE FORM ================== */
+
   /* Footer year */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
