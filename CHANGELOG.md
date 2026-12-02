@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - One-page portfolio: hero, about, skills, projects, process, packages and contact sections.
 - Universal High School Kisaasi project showcase with screenshots.
+- Case study page for the Universal High School Kisaasi website (`projects/universal-high-kisaasi.html`).
 - Three service packages with prices in UGX.
 - Quote form that sends requests through WhatsApp or email.
 - Mobile navigation menu, scroll reveal animations and animated skill meters.
