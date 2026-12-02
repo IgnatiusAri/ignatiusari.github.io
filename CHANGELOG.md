@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this site are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0] - 2026-12-02
+
+### Added
+- One-page portfolio: hero, about, skills, projects, process, packages and contact sections.
+- Universal High School Kisaasi project showcase with screenshots.
+- Three service packages with prices in UGX.
+- Quote form that sends requests through WhatsApp or email.
+- Mobile navigation menu, scroll reveal animations and animated skill meters.
+- Responsive layout for phones, tablets and desktops.
+- SEO meta tags and schema.org structured data.
+- Custom 404 page.
+- Deployment and customizing guides in `docs/`.
