@@ -380,11 +380,15 @@
           <p class="location">📍 Kampala, Uganda · Working with clients locally and remotely</p>
         </div>
 
-        <form class="form reveal" id="quote-form" novalidate>
+        <form class="form reveal" id="quote-form" action="https://formsubmit.co/ignatiusarinaitwe1@gmail.com" method="POST" novalidate>
           <h3>Request a quotation</h3>
           <div class="row">
             <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Sarah Namubiru"></label>
             <label>Business name<input name="business" autocomplete="organization" placeholder="e.g. Sarah's Salon"></label>
+          </div>
+          <div class="row">
+            <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0772 123 456"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" placeholder="e.g. sarah@gmail.com"></label>
           </div>
           <label>Package
             <select name="package" id="package">
@@ -395,12 +399,27 @@
             </select>
           </label>
           <label>What do you need?<textarea name="message" rows="4" required placeholder="Tell me about your business and what you want the website to do."></textarea></label>
-          <p class="form-error" role="alert" hidden>Please add your name and a short message.</p>
+
+          <!-- Spam trap: real visitors never see or fill this field -->
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New quotation request from your website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <p class="form-error" role="alert" hidden>Please add your name, a phone number or email, and a short message.</p>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary" data-via="whatsapp">Send on WhatsApp</button>
-            <button type="submit" class="btn btn-ghost" data-via="email">Send by email</button>
+            <button type="submit" class="btn btn-primary" data-via="email">Send request</button>
+            <button type="submit" class="btn btn-ghost" data-via="whatsapp">Send on WhatsApp instead</button>
           </div>
-          <p class="form-note">Your message opens in WhatsApp or your email app, ready to send.</p>
+          <p class="form-note">I reply within a few hours. Your details are only used to answer your request.</p>
+
+          <div class="form-success" role="status" tabindex="-1" hidden>
+            <p class="form-success-icon" aria-hidden="true">✓</p>
+            <h3>Thank you, your request was sent!</h3>
+            <p>I'll reply with a clear quotation, usually the same day. Want a faster answer? Send the same message on WhatsApp too.</p>
+            <a class="btn btn-primary" id="wa-copy" href="https://wa.me/256789881479" target="_blank" rel="noopener">Send a copy on WhatsApp</a>
+            <button type="button" class="btn btn-ghost" id="form-reset">Send another request</button>
+          </div>
         </form>
       </div>
     </section>
